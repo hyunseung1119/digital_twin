@@ -1,0 +1,46 @@
+const { app, BrowserWindow } = require('electron')
+const path = require('path')
+
+let mainWindow
+
+function createWindow() {
+    mainWindow = new BrowserWindow({
+        width: 1600,
+        height: 1000,
+        minWidth: 1200,
+        minHeight: 800,
+        title: 'P6IX SC - 디지털 트윈 스마트 건설',
+        webPreferences: {
+            nodeIntegration: false,
+            contextIsolation: true,
+        },
+        backgroundColor: '#0a0a0f',
+        show: false,
+        autoHideMenuBar: true,
+    })
+
+    // Load the built files
+    mainWindow.loadFile(path.join(__dirname, 'dist', 'index.html'))
+
+    mainWindow.once('ready-to-show', () => {
+        mainWindow.show()
+    })
+
+    mainWindow.on('closed', () => {
+        mainWindow = null
+    })
+}
+
+app.whenReady().then(createWindow)
+
+app.on('window-all-closed', () => {
+    if (process.platform !== 'darwin') {
+        app.quit()
+    }
+})
+
+app.on('activate', () => {
+    if (mainWindow === null) {
+        createWindow()
+    }
+})
